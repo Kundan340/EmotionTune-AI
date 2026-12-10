@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | EmotionTune AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top left, #24205b, #080b14 60%);
+            color: #f8fafc;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #101525;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 50px #0008;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        h1 span { color: #a78bfa; }
+
+        p {
+            color: #94a3b8;
+            text-align: center;
+            margin: 15px 0 25px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 9px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            background: #080b14;
+            color: white;
+            outline: none;
+        }
+
+        input:focus { border-color: #8b5cf6; }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: linear-gradient(110deg, #8b5cf6, #3b82f6);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .message {
+            color: #fbbf24;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .bottom {
+            text-align: center;
+            margin-top: 25px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>EmotionTune <span>AI</span></h1>
+    <p>Create your account and enjoy music that understands you.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter your email"
+               required>
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               placeholder="Minimum 8 characters"
+               minlength="8"
+               required>
+
+        <label>Confirm Password</label>
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm your password"
+               minlength="8"
+               required>
+
+        <button type="submit">Create Account →</button>
+
+        <div class="message">
+            {% with messages = get_flashed_messages() %}
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            {% endwith %}
+        </div>
+
+    </form>
+
+    <div class="bottom">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Sign In</a>
+    </div>
+
+</div>
+
+</body>
+</html>

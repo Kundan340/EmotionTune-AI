@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | EmotionTune AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top left, #24205b, #080b14 60%);
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 40px;
+            color: white;
+            background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            display: grid;
+            place-items: center;
+            margin: auto auto 15px;
+        }
+
+        .brand h1 { font-size: 27px; }
+        .brand span { color: #a78bfa; }
+        .brand p { color: #94a3b8; margin-top: 8px; }
+
+        .login-card {
+            background: #101525;
+            border: 1px solid #334155;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 20px 50px #0008;
+        }
+
+        .login-card h2 { margin-bottom: 10px; }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 9px;
+            font-size: 14px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #334155;
+            border-radius: 9px;
+            background: #080b14;
+            color: white;
+            outline: none;
+        }
+
+        input:focus { border-color: #8b5cf6; }
+
+        .password-box { position: relative; }
+
+        .password-box input { padding-right: 65px; }
+
+        .password-box button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #a78bfa;
+            cursor: pointer;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            font-size: 12px;
+            gap: 8px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #94a3b8;
+            margin: 0;
+        }
+
+        a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(110deg, #8b5cf6, #3b82f6);
+            border: none;
+            border-radius: 9px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            color: #fbbf24;
+            text-align: center;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .signup {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+        <div class="logo">♫</div>
+        <h1>EmotionTune <span>AI</span></h1>
+        <p>Music that understands your emotions.</p>
+    </div>
+
+    <div class="login-card">
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to continue your musical journey.</p>
+
+        <form id="loginForm" action="{{ url_for('login') }}" method="POST">
+
+            <label>Email Address</label>
+            <input type="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   required>
+
+            <label>Password</label>
+
+            <div class="password-box">
+                <input type="password"
+                       name="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       required>
+
+                <button type="button" id="togglePassword">Show</button>
+            </div>
+
+            <div class="options">
+                <label class="remember">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In →
+            </button>
+
+            <p id="message">
+                {% with messages = get_flashed_messages() %}
+                    {% for message in messages %}
+                        {{ message }}
+                    {% endfor %}
+                {% endwith %}
+            </p>
+
+        </form>
+
+        <p class="signup">
+            New to EmotionTune AI?
+            <a href="{{ url_for('register') }}">Create Account</a>
+        </p>
+
+    </div>
+
+    <p class="footer">
+        © 2026 EmotionTune AI. All rights reserved.
+    </p>
+
+</div>
+
+<script>
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
+
+    toggle.addEventListener("click", function() {
+        if (password.type === "password") {
+            password.type = "text";
+            toggle.innerText = "Hide";
+        } else {
+            password.type = "password";
+            toggle.innerText = "Show";
+        }
+    });
+</script>
+
+</body>
+</html>
